@@ -244,9 +244,7 @@
                     "requisites": [
                         "MT303"
                     ],
-                    "status": "Cursando",
-                    "year": 2026,
-                    "period": "III"
+                    "status": "Pendiente"
                 },
                 {
                     "code": "IF301",
