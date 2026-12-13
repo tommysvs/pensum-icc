@@ -14,11 +14,6 @@
 		.header-container {
 			gap: 0.75rem;
 			width: 100%;
-			padding: 0 1rem;
-		}
-
-		.header-left {
-			gap: 0.5rem;
 		}
 
 		.header-center h1 {
@@ -48,8 +43,7 @@
 			-webkit-tap-highlight-color: transparent;
 
 			&:focus-visible {
-				outline: 2px solid #fff2cc;
-				outline-offset: 2px;
+				.focus-ring();
 			}
 		}
 
@@ -61,7 +55,7 @@
 			height: 2px;
 			background-color: currentColor;
 			border-radius: 2px;
-			transition: transform 0.3s cubic-bezier(0.2, 0, 0, 1), background-color 0.2s ease;
+			transition: transform 0.3s var(--ease-emphasized), background-color 0.2s ease;
 		}
 
 		.header-menu-icon {
@@ -98,7 +92,7 @@
 			visibility: hidden;
 			opacity: 0;
 			transform: translateY(-0.5rem);
-			transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.2, 0, 0, 1), visibility 0s linear 0.25s;
+			transition: opacity 0.25s ease, transform 0.25s var(--ease-emphasized), visibility 0s linear 0.25s;
 		}
 
 		.header-nav {
@@ -141,6 +135,29 @@
 			.header-menu-icon::after {
 				transition: none;
 			}
+		}
+	}
+
+	footer {
+		padding: 2.25rem 0 1.75rem;
+
+		.footer-container {
+			width: 100%;
+			text-align: center;
+		}
+
+		.footer-top,
+		.footer-bottom {
+			flex-direction: column;
+		}
+
+		.footer-brand {
+			flex-direction: column;
+			gap: 0.5rem;
+		}
+
+		.footer-links {
+			justify-content: center;
 		}
 	}
 
@@ -229,10 +246,6 @@
 
 @media (max-width: 480px) {
 	header {
-		.header-container {
-			gap: 0.75rem;
-		}
-
 		.header-center h1 {
 			font-size: 1.2rem;
 			letter-spacing: 1px;
