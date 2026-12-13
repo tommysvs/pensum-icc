@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { SITE } from '../../data/site';
 import { useNavIndicator } from '../../hooks/useNavIndicator';
 import type { PageType } from '../../types/ui';
 import { cx } from '../../utils/classNames';
@@ -22,9 +23,7 @@ export function Header({ currentPage, onNavigate, progress, isDarkMode, onToggle
 	const [isOpen, setIsOpen] = useState(false);
 	const headerRef = useRef<HTMLElement>(null);
 	const menuButtonRef = useRef<HTMLButtonElement>(null);
-	const navRef = useRef<HTMLElement>(null);
-	const indicatorRef = useRef<HTMLSpanElement>(null);
-	useNavIndicator(navRef, indicatorRef, currentPage);
+	const indicatorRef = useNavIndicator<HTMLSpanElement>(currentPage);
 
 	useEffect(() => {
 		if (!isOpen) return;
@@ -56,11 +55,11 @@ export function Header({ currentPage, onNavigate, progress, isDarkMode, onToggle
 		<header ref={headerRef} className={cx(isOpen && 'menu-open')}>
 			<div className="header-container">
 				<div className="header-left">
-					<img src={`${import.meta.env.BASE_URL}img/logo-unicah.svg`} alt="Logo UNICAH" className="logo" />
+					<img src={SITE.logoSrc} alt="Logo UNICAH" className="logo" />
 				</div>
 				<div className="header-center">
-					<h1>ICC</h1>
-					<p>Ingeniería en Ciencias de la Computación</p>
+					<h1>{SITE.title}</h1>
+					<p>{SITE.subtitle}</p>
 				</div>
 				<button
 					ref={menuButtonRef}
@@ -74,7 +73,7 @@ export function Header({ currentPage, onNavigate, progress, isDarkMode, onToggle
 					<span className="header-menu-icon" aria-hidden="true" />
 				</button>
 				<div id="header-menu" className="header-menu">
-					<nav ref={navRef} className="header-nav" aria-label="Navegación principal">
+					<nav className="header-nav" aria-label="Navegación principal">
 						<span ref={indicatorRef} className="header-nav-indicator" aria-hidden="true" />
 						{NAV_ITEMS.map(({ page, label }) => (
 							<button

@@ -1,36 +1,37 @@
-import { type RefObject, useEffect, useLayoutEffect } from 'react';
+import { useEffect, useLayoutEffect, useRef } from 'react';
 
-function placeIndicator(nav: HTMLElement, indicator: HTMLElement) {
-	const active = nav.querySelector<HTMLElement>('[aria-current="page"]');
+function placeIndicator(indicator: HTMLElement) {
+	const active = indicator.parentElement?.querySelector<HTMLElement>('[aria-current="page"]');
 	if (!active) return;
-	indicator.style.width = `${active.offsetWidth}px`;
-	indicator.style.transform = `translate(${active.offsetLeft}px, ${active.offsetTop + active.offsetHeight}px)`;
+	const { offsetWidth, offsetLeft, offsetTop, offsetHeight } = active;
+	indicator.style.width = `${offsetWidth}px`;
+	indicator.style.transform = `translate(${offsetLeft}px, ${offsetTop + offsetHeight}px)`;
 }
 
-export function useNavIndicator(
-	navRef: RefObject<HTMLElement | null>,
-	indicatorRef: RefObject<HTMLElement | null>,
-	activeKey: unknown,
-) {
+export function useNavIndicator<T extends HTMLElement>(activeKey: unknown) {
+	const indicatorRef = useRef<T>(null);
+
 	useLayoutEffect(() => {
-		if (navRef.current && indicatorRef.current) placeIndicator(navRef.current, indicatorRef.current);
-	}, [navRef, indicatorRef, activeKey]);
+		if (indicatorRef.current) placeIndicator(indicatorRef.current);
+	}, [activeKey]);
 
 	useEffect(() => {
-		const nav = navRef.current;
 		const indicator = indicatorRef.current;
-		if (!nav || !indicator) return;
+		const nav = indicator?.parentElement;
+		if (!indicator || !nav) return;
 
 		const frame = requestAnimationFrame(() => {
 			indicator.dataset.ready = '';
 		});
 
-		const observer = new ResizeObserver(() => placeIndicator(nav, indicator));
+		const observer = new ResizeObserver(() => placeIndicator(indicator));
 		observer.observe(nav);
 
 		return () => {
 			cancelAnimationFrame(frame);
 			observer.disconnect();
 		};
-	}, [navRef, indicatorRef]);
+	}, []);
+
+	return indicatorRef;
 }
