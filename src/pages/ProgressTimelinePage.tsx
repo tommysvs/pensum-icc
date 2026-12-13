@@ -5,5 +5,12 @@ import { buildTimeline } from '../utils/timeline';
 const timeline = buildTimeline(studyProgram);
 
 export function ProgressTimelinePage() {
-	return <ProgressTimeline years={timeline} />;
+	return (
+		<div className="page">
+			<section className="page-hero">
+				<h2>Progreso académico</h2>
+			</section>
+			<ProgressTimeline years={timeline} />
+		</div>
+	);
 }

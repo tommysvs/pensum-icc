@@ -18,6 +18,33 @@
 	flex-direction: column;
 }
 
+.page {
+	display: flex;
+	flex-direction: column;
+	gap: 1.25rem;
+}
+
+.page-hero {
+	.card-surface();
+	padding: 1.6rem 2rem;
+	background-color: var(--hero-bg);
+
+	h2 {
+		margin: 0 0 0.75rem;
+		font-size: 1.6rem;
+		line-height: 1.1;
+		color: var(--graphite);
+
+		&:last-child {
+			margin-bottom: 0;
+		}
+
+		body.dark-mode & {
+			color: #e8eefc;
+		}
+	}
+}
+
 header {
 	position: relative;
 	width: 100%;

@@ -9,8 +9,6 @@ interface ProgressTimelineProps {
 export function ProgressTimeline({ years }: ProgressTimelineProps) {
 	return (
 		<section className="timeline-section">
-			<h3>Progreso académico</h3>
-
 			{years.length === 0 ? (
 				<p>No hay datos de progreso disponibles</p>
 			) : (
