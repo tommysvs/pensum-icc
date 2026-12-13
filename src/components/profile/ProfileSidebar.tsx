@@ -9,7 +9,7 @@ export function ProfileSidebar({ metrics }: ProfileSidebarProps) {
 		{ className: 'badge-approved', count: metrics.approvedCourses, label: 'Aprobadas' },
 		{ className: 'badge-remaining', count: metrics.remainingCourses, label: 'Restantes' },
 		{ className: 'badge-in-progress', count: metrics.inProgressCourses, label: 'Cursando' },
-		{ className: 'badge-total', count: metrics.totalCourses, label: 'Total' },
+		{ className: 'badge-total', count: metrics.totalCourses, label: 'Avanzadas' },
 	];
 
 	return (
