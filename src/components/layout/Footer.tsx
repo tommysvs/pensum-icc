@@ -8,9 +8,7 @@ export function Footer() {
 						Tommy Vega
 					</a>
 				</span>
-				<p style={{ fontSize: '0.65rem', margin: '0.25rem 0 0 0' }}>
-					El logo de UNICAH es propiedad de la Universidad Catolica de Honduras.
-				</p>
+				<p>El logo de UNICAH es propiedad de la Universidad Catolica de Honduras.</p>
 			</div>
 		</footer>
 	);

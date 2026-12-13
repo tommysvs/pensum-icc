@@ -71,10 +71,6 @@
 
 	&.expanded {
 		background: rgba(131, 131, 131, 0.2);
-
-		body.dark-mode & {
-			background: rgba(131, 131, 131, 0.2);
-		}
 	}
 
 	.year-title {
@@ -94,12 +90,12 @@
 	.expand-icon {
 		flex-shrink: 0;
 		font-size: 0.8rem;
-			transition: transform 0.2s ease;
+		transition: transform 0.2s ease;
 	}
 
-		&.expanded .expand-icon {
-			transform: rotate(90deg);
-		}
+	&.expanded .expand-icon {
+		transform: rotate(90deg);
+	}
 }
 
 .periods-container {
@@ -180,12 +176,12 @@
 	.expand-icon {
 		flex-shrink: 0;
 		font-size: 0.75rem;
-			transition: transform 0.2s ease;
+		transition: transform 0.2s ease;
 	}
 
-		&.expanded .expand-icon {
-			transform: rotate(90deg);
-		}
+	&.expanded .expand-icon {
+		transform: rotate(90deg);
+	}
 }
 
 .courses-list {
@@ -265,7 +261,7 @@
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
-    width: 7.5rem;
+	width: 7.5rem;
 	height: 1.6rem;
 	border: none;
 	line-height: 1;
@@ -298,7 +294,7 @@
 	.pill-base();
 	background: rgba(128, 128, 128, 0.15);
 	color: #333;
-    
+
 	body.dark-mode & {
 		background: rgba(156, 156, 156, 0.25);
 		color: #bdbdbd;

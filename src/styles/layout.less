@@ -4,18 +4,6 @@
 	min-height: 100vh;
 }
 
-main {
-	display: flex;
-	gap: 1.5rem;
-	max-width: 1400px;
-	margin: 1rem auto;
-	padding: 0 1rem;
-
-	&[style*="flexDirection: column"] {
-		max-width: 900px;
-	}
-}
-
 .app-layout-main {
 	display: flex;
 	gap: 1.5rem;
@@ -144,6 +132,11 @@ footer {
 			text-decoration: underline;
 		}
 	}
+
+	p {
+		font-size: 0.65rem;
+		margin: 0.25rem 0 0;
+	}
 }
 
 .dark-mode-switch {
@@ -227,7 +220,8 @@ footer {
 		position: absolute;
 		top: 50%;
 		transform: translateY(-50%);
-		font-size: 14px;
+		width: 14px;
+		height: 14px;
 		transition: opacity 0.3s;
 		z-index: 1;
 	}
