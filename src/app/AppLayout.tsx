@@ -3,11 +3,12 @@ import { Footer } from '../components/layout/Footer';
 import { Header } from '../components/layout/Header';
 import { ThemeToggle } from '../components/layout/ThemeToggle';
 import { ProfileSidebar } from '../components/profile/ProfileSidebar';
-import { useProgramMetrics } from '../hooks/useProgramMetrics';
-import { useStudyProgramData } from '../hooks/useStudyProgramData';
+import { studyProgram } from '../data/studyProgram';
 import { useTheme } from '../hooks/useTheme';
+import type { PageType } from '../types/ui';
+import { calculateProgramMetrics } from '../utils/metrics';
 
-type PageType = 'home' | 'program' | 'timeline';
+const metrics = calculateProgramMetrics(studyProgram);
 
 interface AppLayoutProps {
 	children: ReactNode;
@@ -17,17 +18,13 @@ interface AppLayoutProps {
 
 export function AppLayout({ children, currentPage, onNavigate }: AppLayoutProps) {
 	const { isDarkMode, toggleTheme } = useTheme();
-	const { data } = useStudyProgramData();
-	const metrics = useProgramMetrics(data);
 
 	return (
 		<div className="app-wrapper">
 			<Header currentPage={currentPage} onNavigate={onNavigate} />
 			<main className="app-layout-main">
-				{metrics && currentPage !== 'home' && <ProfileSidebar metrics={metrics} />}
-				<div className="app-layout-content">
-					{children}
-				</div>
+				{currentPage !== 'home' && <ProfileSidebar metrics={metrics} />}
+				<div className="app-layout-content">{children}</div>
 			</main>
 			<Footer />
 			<ThemeToggle isDarkMode={isDarkMode} onToggle={toggleTheme} />
