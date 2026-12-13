@@ -32,11 +32,17 @@ export function calculateBlockGpa(block: Block): string {
 	return (grades.reduce((sum, grade) => sum + grade, 0) / grades.length).toFixed(2);
 }
 
+const BLOCKS_EXCLUDED_FROM_GPA = new Set(['XIII', 'CPG.', 'SEM.']);
+
+export function countsTowardGpa(blockName: string): boolean {
+	return !BLOCKS_EXCLUDED_FROM_GPA.has(blockName);
+}
+
 export function calculateGeneralGpa(program: StudyProgram): string {
 	const grades: number[] = [];
 
 	for (const block of program.blocks) {
-		if (block.name === 'XIII' || block.name === 'CPG.' || block.name === 'SEM.') {
+		if (!countsTowardGpa(block.name)) {
 			continue;
 		}
 

@@ -1,4 +1,5 @@
 import type { StudyProgram, Course } from '../types/study-program';
+import { countsTowardGpa } from '../utils/gpa';
 
 export interface PeriodStats {
 	period: string;
@@ -29,9 +30,13 @@ export function useTimelineData(program: StudyProgram | null): TimelineData {
 
 	const timelineMap = new Map<string, PeriodStats>();
 	const allCourses: Course[] = [];
+	const gpaCourseCodes = new Set<string>();
 
 	program.blocks.forEach(block => {
 		allCourses.push(...block.courses);
+		if (countsTowardGpa(block.name)) {
+			block.courses.forEach(course => gpaCourseCodes.add(course.code));
+		}
 	});
 
 	allCourses.forEach(course => {
@@ -106,11 +111,11 @@ export function useTimelineData(program: StudyProgram | null): TimelineData {
 	});
 
 	timelineMap.forEach(stats => {
-		const gradesSum = stats.courses
-			.filter(c => c.grade !== undefined && c.grade !== null)
-			.reduce((sum, c) => sum + (c.grade ?? 0), 0);
-		const coursesWithGrades = stats.courses.filter(c => c.grade).length;
-		stats.avgGrade = coursesWithGrades > 0 ? Math.round(gradesSum / coursesWithGrades) : 0;
+		const grades = stats.courses
+			.filter(c => gpaCourseCodes.has(c.code) && typeof c.grade === 'number')
+			.map(c => c.grade as number);
+		const gradesSum = grades.reduce((sum, grade) => sum + grade, 0);
+		stats.avgGrade = grades.length > 0 ? Math.round(gradesSum / grades.length) : 0;
 	});
 
 	const timeline: TimelineData = {};
