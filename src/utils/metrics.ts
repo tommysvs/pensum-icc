@@ -3,10 +3,16 @@ import { calculateGeneralGpa } from './gpa';
 
 const BLOCKS_EXCLUDED_FROM_PENSUM = new Set(['OTR.', 'CPG.', 'SEM.', 'XIII']);
 
+export function getPensumBlocks(program: StudyProgram) {
+	return program.blocks.filter((block) => !BLOCKS_EXCLUDED_FROM_PENSUM.has(block.name));
+}
+
+export function getPensumCourses(program: StudyProgram) {
+	return getPensumBlocks(program).flatMap((block) => block.courses);
+}
+
 export function calculateProgramMetrics(program: StudyProgram): ProgramMetrics {
-	const pensum = program.blocks
-		.filter((block) => !BLOCKS_EXCLUDED_FROM_PENSUM.has(block.name))
-		.flatMap((block) => block.courses);
+	const pensum = getPensumCourses(program);
 
 	const approvedCourses = pensum.filter((course) => course.status === 'Aprobado').length;
 	const inProgressCourses = pensum.filter((course) => course.status === 'Cursando').length;
@@ -14,6 +20,7 @@ export function calculateProgramMetrics(program: StudyProgram): ProgramMetrics {
 
 	return {
 		totalCourses,
+		pensumCourses: pensum.length,
 		approvedCourses,
 		inProgressCourses,
 		remainingCourses: pensum.length - totalCourses,

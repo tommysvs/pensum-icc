@@ -31,6 +31,7 @@ export interface StudyProgram {
 
 export interface ProgramMetrics {
 	totalCourses: number;
+	pensumCourses: number;
 	approvedCourses: number;
 	inProgressCourses: number;
 	remainingCourses: number;

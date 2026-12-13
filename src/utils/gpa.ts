@@ -23,3 +23,10 @@ export function calculateGeneralGpa(program: StudyProgram): string {
 
 	return average(grades).toFixed(2);
 }
+
+export function findBestGradedCourse(program: StudyProgram): Course | undefined {
+	return program.blocks
+		.filter((block) => countsTowardGpa(block.name))
+		.flatMap((block) => block.courses)
+		.reduce<Course | undefined>((best, course) => ((course.grade ?? -1) > (best?.grade ?? -1) ? course : best), undefined);
+}
