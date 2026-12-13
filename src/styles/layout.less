@@ -26,7 +26,7 @@ header {
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	box-shadow: 0 4px 12px rgba(0, 32, 128, 0.15);
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
 	height: 90px;
 	padding-bottom: 3px;
 
@@ -168,10 +168,15 @@ footer {
 	justify-content: center;
 	width: 100%;
 	margin-top: 2rem;
-	background-color: var(--header-bg);
+	background-color: var(--footer-bg);
 	color: white;
 	padding: 2.5rem 0 2rem;
 	font-size: 0.8rem;
+
+	body.dark-mode & {
+		background-color: var(--header-bg);
+		border-top: 1px solid rgba(255, 255, 255, 0.08);
+	}
 
 	.footer-container {
 		.page-container();
