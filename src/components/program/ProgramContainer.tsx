@@ -1,8 +1,8 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import type { StudyProgram } from '../../types/study-program';
-import { useCourseRelations } from '../../hooks/useCourseRelations';
-import { StatusLegend } from './StatusLegend';
+import { buildCourseRelations } from '../../utils/relations';
 import { ProgramBlock } from './ProgramBlock';
+import { StatusLegend } from './StatusLegend';
 
 interface ProgramContainerProps {
 	program: StudyProgram;
@@ -10,10 +10,11 @@ interface ProgramContainerProps {
 
 export function ProgramContainer({ program }: ProgramContainerProps) {
 	const [hoveredCourseCode, setHoveredCourseCode] = useState<string | null>(null);
-	const relations = useCourseRelations(program);
+	const relations = useMemo(() => buildCourseRelations(program), [program]);
+	const highlight = hoveredCourseCode ? relations[hoveredCourseCode] : undefined;
 
 	return (
-		<section id="programContainer" className="program-container">
+		<section className="program-container">
 			<h3>{program.title}</h3>
 			<StatusLegend />
 
@@ -21,8 +22,7 @@ export function ProgramContainer({ program }: ProgramContainerProps) {
 				<ProgramBlock
 					key={block.name}
 					block={block}
-					hoveredCourseCode={hoveredCourseCode}
-					relations={relations}
+					highlight={highlight}
 					onHoverCourse={setHoveredCourseCode}
 					onLeaveCourse={() => setHoveredCourseCode(null)}
 				/>
