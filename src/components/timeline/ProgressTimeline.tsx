@@ -1,32 +1,37 @@
-import type { TimelineData } from '../../hooks/useTimelineData';
-import { TimelineYear } from './TimelineYear';
+import type { YearData } from '../../utils/timeline';
+import { CourseItem } from './CourseItem';
+import { TimelineRow } from './TimelineRow';
 
 interface ProgressTimelineProps {
-	timelineData: TimelineData;
+	years: YearData[];
 }
 
-export function ProgressTimeline({ timelineData }: ProgressTimelineProps) {
-	const years = Object.keys(timelineData)
-		.map(Number)
-		.sort((a, b) => a - b);
-
-	if (years.length === 0) {
-		return (
-			<section className="timeline-section">
-				<h3>Progreso académico</h3>
-				<p>No hay datos de progreso disponibles</p>
-			</section>
-		);
-	}
-
+export function ProgressTimeline({ years }: ProgressTimelineProps) {
 	return (
 		<section className="timeline-section">
 			<h3>Progreso académico</h3>
-			<div className="timeline-container">
-				{years.map((year) => (
-					<TimelineYear key={year} year={year} periods={timelineData[year]} />
-				))}
-			</div>
+
+			{years.length === 0 ? (
+				<p>No hay datos de progreso disponibles</p>
+			) : (
+				<div className="timeline-container">
+					{years.map((year) => (
+						<TimelineRow key={year.year} variant="year" title={year.year} stats={year}>
+							<div className="periods-container">
+								{year.periods.map((period) => (
+									<TimelineRow key={period.period} variant="period" title={`${period.period} Período`} stats={period}>
+										<div className="courses-list">
+											{period.courses.map((course) => (
+												<CourseItem key={course.code} course={course} />
+											))}
+										</div>
+									</TimelineRow>
+								))}
+							</div>
+						</TimelineRow>
+					))}
+				</div>
+			)}
 		</section>
 	);
 }
