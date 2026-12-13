@@ -1,7 +1,6 @@
 import type { ReactNode } from 'react';
 import { Footer } from '../components/layout/Footer';
 import { Header } from '../components/layout/Header';
-import { ThemeToggle } from '../components/layout/ThemeToggle';
 import { ProfileSidebar } from '../components/profile/ProfileSidebar';
 import { studyProgram } from '../data/studyProgram';
 import { useTheme } from '../hooks/useTheme';
@@ -21,13 +20,18 @@ export function AppLayout({ children, currentPage, onNavigate }: AppLayoutProps)
 
 	return (
 		<div className="app-wrapper">
-			<Header currentPage={currentPage} onNavigate={onNavigate} />
+			<Header
+				currentPage={currentPage}
+				onNavigate={onNavigate}
+				progress={metrics.percentage}
+				isDarkMode={isDarkMode}
+				onToggleTheme={toggleTheme}
+			/>
 			<main className="app-layout-main">
 				{currentPage !== 'home' && <ProfileSidebar metrics={metrics} />}
 				<div className="app-layout-content">{children}</div>
 			</main>
 			<Footer />
-			<ThemeToggle isDarkMode={isDarkMode} onToggle={toggleTheme} />
 		</div>
 	);
 }
