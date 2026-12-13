@@ -1,4 +1,1 @@
-export interface StatusLegendItem {
-	name: string;
-	className: 'approved' | 'failed' | 'taking' | 'pending';
-}
+export type PageType = 'home' | 'program' | 'timeline';
