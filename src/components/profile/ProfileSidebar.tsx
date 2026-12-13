@@ -18,7 +18,7 @@ export function ProfileSidebar({ metrics, firstYear }: ProfileSidebarProps) {
 	return (
 		<aside className="profile-sidebar">
 			<div className="profile-head">
-				<img className="profile-avatar" src={`${import.meta.env.BASE_URL}img/pp.bmp`} alt={`Foto de ${SITE.author.name}`} />
+				<img className="profile-avatar" src={`${import.meta.env.BASE_URL}img/pp.png`} alt={`Foto de ${SITE.author.name}`} />
 				<div>
 					<h2 className="profile-name">{SITE.author.name}</h2>
 					{firstYear && <p className="profile-meta">Ingreso {firstYear}</p>}
