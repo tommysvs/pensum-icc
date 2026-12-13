@@ -31,6 +31,7 @@
 .program-hero {
 	.card-surface();
 	padding: 1.6rem 2rem;
+	background-color: var(--hero-bg);
 
 	h2 {
 		margin: 0 0 0.75rem;
@@ -59,7 +60,7 @@
 		flex-direction: row;
 		gap: 1rem;
 		align-items: center;
-		border-radius: 5px;
+		border-radius: var(--radius-sm);
 		background: linear-gradient(to right, #eceff1, #fffefc);
 
 		.block_label {
@@ -77,7 +78,7 @@
 
 				&:hover {
 					background-color: rgba(0, 32, 128, 0.1);
-					border-radius: 5px;
+					border-radius: var(--radius-sm);
 				}
 
 				.toggle-icon {

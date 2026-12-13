@@ -27,7 +27,7 @@
 }
 
 .home-wrapper {
-	--home-surface: #f5f3ee;
+	--home-surface: var(--card-bg);
 	width: 100%;
 	display: flex;
 	flex-direction: column;
@@ -35,12 +35,10 @@
 	padding: 0.5rem 0 1.5rem;
 
 	body.dark-mode & {
-		--home-surface: #303030;
 	}
 }
 
 .home-hero {
-	.home-flat-surface();
 	--hero-title: var(--graphite);
 	--hero-text: #555;
 	--hero-accent: var(--graphite);
@@ -49,13 +47,15 @@
 	grid-template-columns: minmax(0, 1fr) auto;
 	align-items: center;
 	gap: 3rem;
-	padding: 2.25rem 3rem;
+	padding: 1rem 0 2rem;
+	border-bottom: 1px solid rgba(0, 0, 0, 0.1);
 
 	body.dark-mode & {
 		--hero-title: #fff;
 		--hero-text: rgba(255, 255, 255, 0.75);
 		--hero-accent: var(--secondary-color);
 		--hero-track: rgba(255, 255, 255, 0.12);
+		border-bottom-color: rgba(255, 255, 255, 0.1);
 	}
 
 	h2 {
@@ -365,7 +365,7 @@
 
 .pensum-map-cell {
 	display: block;
-	border-radius: 6px;
+	border-radius: 3px;
 
 	.pensum-map-grid & {
 		width: 100%;
@@ -437,7 +437,7 @@
 	.pensum-map-cell {
 		width: 12px;
 		height: 12px;
-		border-radius: 3px;
+		border-radius: 2px;
 	}
 
 	.pensum-map-cell.is-taking {
@@ -573,7 +573,7 @@
 	position: relative;
 	width: 100%;
 	max-width: 36px;
-	border-radius: 4px 4px 0 0;
+	border-radius: 2px 2px 0 0;
 	background-color: var(--brand-navy);
 	transform-origin: bottom;
 	transition: background-color 0.2s ease;
@@ -658,7 +658,7 @@
 	.home-hero {
 		grid-template-columns: minmax(0, 1fr);
 		gap: 1.5rem;
-		padding: 1.75rem 1.5rem;
+		padding: 0.5rem 0 1.5rem;
 		text-align: center;
 
 		h2 {
@@ -685,7 +685,7 @@
 	}
 
 	.pensum-map-grid .pensum-map-cell {
-		border-radius: 4px;
+		border-radius: 2px;
 	}
 
 	.year-chart-bars,
