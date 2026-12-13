@@ -16,14 +16,12 @@ export function calculateProgramMetrics(program: StudyProgram): ProgramMetrics {
 
 	const approvedCourses = pensum.filter((course) => course.status === 'Aprobado').length;
 	const inProgressCourses = pensum.filter((course) => course.status === 'Cursando').length;
-	const totalCourses = approvedCourses + inProgressCourses;
 
 	return {
-		totalCourses,
 		pensumCourses: pensum.length,
 		approvedCourses,
 		inProgressCourses,
-		remainingCourses: pensum.length - totalCourses,
+		remainingCourses: pensum.length - approvedCourses - inProgressCourses,
 		percentage: pensum.length === 0 ? 0 : Math.round((approvedCourses / pensum.length) * 100),
 		gpaGeneral: calculateGeneralGpa(program),
 	};

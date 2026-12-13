@@ -6,8 +6,13 @@ import { studyProgram } from '../data/studyProgram';
 import { useTheme } from '../hooks/useTheme';
 import type { PageType } from '../types/ui';
 import { calculateProgramMetrics } from '../utils/metrics';
+import { buildTimeline } from '../utils/timeline';
 
 const metrics = calculateProgramMetrics(studyProgram);
+const timeline = buildTimeline(studyProgram);
+const firstYear = timeline[0]?.year;
+const lastYear = timeline.at(-1);
+const lastPeriod = lastYear && `${lastYear.year}-${lastYear.periods.at(-1)?.period}`;
 
 interface AppLayoutProps {
 	children: ReactNode;
@@ -28,7 +33,7 @@ export function AppLayout({ children, currentPage, onNavigate }: AppLayoutProps)
 				onToggleTheme={toggleTheme}
 			/>
 			<main className="app-layout-main">
-				{currentPage !== 'home' && <ProfileSidebar metrics={metrics} />}
+				{currentPage !== 'home' && <ProfileSidebar metrics={metrics} firstYear={firstYear} lastPeriod={lastPeriod} />}
 				<div className="app-layout-content">{children}</div>
 			</main>
 			<Footer />

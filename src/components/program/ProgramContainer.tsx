@@ -2,7 +2,6 @@ import { useMemo, useState } from 'react';
 import type { StudyProgram } from '../../types/study-program';
 import { buildCourseRelations } from '../../utils/relations';
 import { ProgramBlock } from './ProgramBlock';
-import { StatusLegend } from './StatusLegend';
 
 interface ProgramContainerProps {
 	program: StudyProgram;
@@ -15,9 +14,6 @@ export function ProgramContainer({ program }: ProgramContainerProps) {
 
 	return (
 		<section className="program-container">
-			<h3>{program.title}</h3>
-			<StatusLegend />
-
 			{program.blocks.map((block) => (
 				<ProgramBlock
 					key={block.name}
