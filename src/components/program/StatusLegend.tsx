@@ -1,12 +1,12 @@
-import { statusLegendItems } from '../../utils/status';
+import { STATUS_LEGEND } from '../../utils/status';
 
 export function StatusLegend() {
 	return (
 		<div className="status-indicators">
-			{statusLegendItems.map((item) => (
-				<div key={item.name} className={`status-indicator status-indicator-${item.className}`}>
+			{STATUS_LEGEND.map(({ name, className }) => (
+				<div key={name} className={`status-indicator status-indicator-${className}`}>
 					<div className="status-indicator-color" />
-					<span>{item.name}</span>
+					<span>{name}</span>
 				</div>
 			))}
 		</div>

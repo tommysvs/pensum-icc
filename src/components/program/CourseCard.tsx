@@ -1,5 +1,6 @@
 import type { Course } from '../../types/study-program';
-import { getCourseStatusClass } from '../../utils/status';
+import { cx } from '../../utils/classNames';
+import { STATUS_CARD_CLASS } from '../../utils/status';
 
 interface CourseCardProps {
 	course: Course;
@@ -9,20 +10,15 @@ interface CourseCardProps {
 	onHoverEnd: () => void;
 }
 
-export function CourseCard({ course, isRequisite = false, isOpening = false, onHoverStart, onHoverEnd }: CourseCardProps) {
+export function CourseCard({ course, isRequisite, isOpening, onHoverStart, onHoverEnd }: CourseCardProps) {
 	const yearLabel = course.year !== undefined ? `${course.year}${course.period ? `-${course.period}` : ''}` : undefined;
 
-	const className = [
-		'blockClass',
-		getCourseStatusClass(course.status),
-		isRequisite ? 'class_requisite' : '',
-		isOpening ? 'class_opening' : '',
-	]
-		.filter(Boolean)
-		.join(' ');
-
 	return (
-		<div className={className} onMouseEnter={() => onHoverStart(course.code)} onMouseLeave={onHoverEnd}>
+		<div
+			className={cx('blockClass', STATUS_CARD_CLASS[course.status], isRequisite && 'class_requisite', isOpening && 'class_opening')}
+			onMouseEnter={() => onHoverStart(course.code)}
+			onMouseLeave={onHoverEnd}
+		>
 			<div className="course-header">
 				<span>{course.code}</span>
 				<span>{course.credits}</span>
