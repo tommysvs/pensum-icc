@@ -7,8 +7,8 @@ import { ThemeToggle } from './ThemeToggle';
 
 const NAV_ITEMS: { page: PageType; label: string }[] = [
 	{ page: 'home', label: 'Inicio' },
-	{ page: 'program', label: 'Plan' },
-	{ page: 'timeline', label: 'Progreso' },
+	{ page: 'program', label: 'Plan de estudio' },
+	{ page: 'timeline', label: 'Progreso académico' },
 ];
 
 interface HeaderProps {
