@@ -1,18 +1,20 @@
 import type { YearData } from '../../utils/timeline';
 
-const GRID_LINES = [100, 75, 50, 25, 0];
+const GRID_STEPS = 4;
 
 interface YearChartProps {
 	years: YearData[];
 }
 
 export function YearChart({ years }: YearChartProps) {
-	const bestGrade = Math.max(...years.map((year) => year.avgGrade));
+	const step = Math.max(1, Math.ceil(Math.max(...years.map((year) => year.approved)) / GRID_STEPS));
+	const toPercent = (value: number) => `${(value / (step * GRID_STEPS)) * 100}%`;
+	const gridLines = Array.from({ length: GRID_STEPS + 1 }, (_, index) => (GRID_STEPS - index) * step);
 
 	return (
 		<section className="home-card">
 			<div className="home-card-header">
-				<h3>Promedio por año</h3>
+				<h3>Clases aprobadas por año</h3>
 			</div>
 
 			{years.length === 0 ? (
@@ -20,12 +22,12 @@ export function YearChart({ years }: YearChartProps) {
 			) : (
 				<div className="year-chart">
 					<div className="year-chart-plot">
-						{GRID_LINES.map((value) => (
+						{gridLines.map((value) => (
 							<span
 								key={value}
 								className="year-chart-grid"
 								data-value={value}
-								style={{ bottom: `${value}%` }}
+								style={{ bottom: toPercent(value) }}
 								aria-hidden="true"
 							/>
 						))}
@@ -36,16 +38,16 @@ export function YearChart({ years }: YearChartProps) {
 									key={year.year}
 									className="year-chart-column"
 									tabIndex={0}
-									aria-label={`${year.year}: promedio ${year.avgGrade}%, ${year.approved} aprobadas, ${year.failed} reprobadas`}
+									aria-label={`${year.year}: ${year.approved} aprobadas, ${year.failed} reprobadas, promedio ${year.avgGrade}%`}
 								>
-									<div className="year-chart-bar" style={{ height: `${year.avgGrade}%` }}>
-										{year.avgGrade === bestGrade && <span className="year-chart-value">{year.avgGrade}%</span>}
+									<div className="year-chart-bar" style={{ height: toPercent(year.approved) }}>
+										<span className="year-chart-value">{year.approved}</span>
 										<div className="year-chart-tooltip" role="tooltip">
 											<strong>{year.year}</strong>
-											<span>Promedio {year.avgGrade}%</span>
 											<span>
 												{year.approved} aprobadas · {year.failed} reprobadas
 											</span>
+											<span>Promedio {year.avgGrade}%</span>
 										</div>
 									</div>
 								</li>
