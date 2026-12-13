@@ -31,7 +31,6 @@ export function PensumMap({ blocks }: PensumMapProps) {
 		<section className="home-card pensum-map">
 			<div className="home-card-header">
 				<h3>Mapa del pensum</h3>
-				<p>Cada cuadro es una clase, agrupadas por bloque</p>
 			</div>
 
 			<div
@@ -40,13 +39,12 @@ export function PensumMap({ blocks }: PensumMapProps) {
 				aria-label={`Mapa del pensum: ${counts.approved} aprobadas, ${counts.taking} cursando, ${counts.pending} pendientes`}
 				onMouseLeave={() => setActive(null)}
 			>
-				{blocks.map((block, blockIndex) => (
+				{blocks.map((block) => (
 					<div key={block.name} className="pensum-map-block">
-						{block.courses.map((course, courseIndex) => (
+						{block.courses.map((course) => (
 							<span
 								key={course.code}
 								className={`pensum-map-cell is-${CELL_STATE[course.status]}`}
-								style={{ animationDelay: `${blockIndex * 45 + courseIndex * 20}ms` }}
 								onMouseEnter={() => setActive({ block: block.name, course })}
 							/>
 						))}

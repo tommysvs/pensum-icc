@@ -15,10 +15,3 @@ export const STATUS_PILL_CLASS: Record<CourseStatus, string> = {
 	Pendiente: 'pending',
 	Cursando: 'in-progress',
 };
-
-export const STATUS_LEGEND = [
-	{ name: 'Aprobado', className: 'approved' },
-	{ name: 'Reprobado', className: 'failed' },
-	{ name: 'Cursando', className: 'taking' },
-	{ name: 'Pendiente', className: 'pending' },
-] as const;

@@ -16,7 +16,7 @@ const pensumBlocks = getPensumBlocks(studyProgram);
 export function HomePage() {
 	return (
 		<div className="home-wrapper">
-			<HomeHero metrics={metrics} />
+			<HomeHero />
 			<HomeStats metrics={metrics} timeline={timeline} />
 			<div className="home-grid">
 				<CourseOutlookCard outlook={outlook} />

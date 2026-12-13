@@ -13,7 +13,6 @@ export function YearChart({ years }: YearChartProps) {
 		<section className="home-card">
 			<div className="home-card-header">
 				<h3>Promedio por año</h3>
-				<p>Nota promedio de las clases que cuentan para el índice</p>
 			</div>
 
 			{years.length === 0 ? (

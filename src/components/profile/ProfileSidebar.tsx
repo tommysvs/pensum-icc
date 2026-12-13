@@ -4,10 +4,9 @@ import type { ProgramMetrics } from '../../types/study-program';
 interface ProfileSidebarProps {
 	metrics: ProgramMetrics;
 	firstYear?: number;
-	lastPeriod?: string;
 }
 
-export function ProfileSidebar({ metrics, firstYear, lastPeriod }: ProfileSidebarProps) {
+export function ProfileSidebar({ metrics, firstYear }: ProfileSidebarProps) {
 	const { pensumCourses, approvedCourses, inProgressCourses, remainingCourses, percentage, gpaGeneral } = metrics;
 
 	const statuses = [
@@ -55,17 +54,6 @@ export function ProfileSidebar({ metrics, firstYear, lastPeriod }: ProfileSideba
 					</div>
 				</dl>
 			</section>
-
-			{lastPeriod && (
-				<section className="profile-section">
-					<dl className="profile-stats">
-						<div className="profile-stat">
-							<dt>Último periodo</dt>
-							<dd>{lastPeriod}</dd>
-						</div>
-					</dl>
-				</section>
-			)}
 		</aside>
 	);
 }

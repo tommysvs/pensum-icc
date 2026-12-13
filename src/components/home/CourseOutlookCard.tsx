@@ -27,8 +27,7 @@ export function CourseOutlookCard({ outlook }: CourseOutlookCardProps) {
 	return (
 		<section className="home-card">
 			<div className="home-card-header">
-				<h3>Lo que sigue</h3>
-				<p>Clases en curso y las que puedes matricular según tus requisitos</p>
+				<h3>Clases por cursar</h3>
 			</div>
 
 			{groups.length === 0 ? (
@@ -38,7 +37,6 @@ export function CourseOutlookCard({ outlook }: CourseOutlookCardProps) {
 					{groups.map(({ title, tone, items }) => (
 						<div key={tone} className={`outlook-group outlook-${tone}`}>
 							<h4>
-								<span className="outlook-dot" aria-hidden="true" />
 								{title}
 								<span className="outlook-count">{items.length}</span>
 							</h4>
