@@ -500,7 +500,8 @@
                     "requisites": [
                         "IF323"
                     ],
-                    "status": "Cursando",
+                    "status": "Aprobado",
+                    "grade": 72,
                     "year": 2026,
                     "period": "III"
                 },
@@ -651,7 +652,8 @@
                     "requisites": [
                         "IF351"
                     ],
-                    "status": "Cursando",
+                    "status": "Aprobado",
+                    "grade": 82,
                     "year": 2026,
                     "period": "III"
                 },
@@ -698,7 +700,8 @@
                     "requisites": [
                         "IF357"
                     ],
-                    "status": "Cursando",
+                    "status": "Aprobado",
+                    "grade": 83,
                     "year": 2026,
                     "period": "III"
                 },
@@ -766,7 +769,8 @@
                     "requisites": [
                         "IF347"
                     ],
-                    "status": "Cursando",
+                    "status": "Aprobado",
+                    "grade": 83,
                     "year": 2026,
                     "period": "III"
                 },
@@ -1010,7 +1014,7 @@
                     "status": "Aprobado",
                     "grade": 100,
                     "year": 2026,
-                    "period": "III"
+                    "period": "II"
                 }
             ]
         }
