@@ -1,13 +1,12 @@
-import type { Course, ProgramMetrics } from '../../types/study-program';
+import type { ProgramMetrics } from '../../types/study-program';
 import type { YearData } from '../../utils/timeline';
 
 interface HomeStatsProps {
 	metrics: ProgramMetrics;
 	timeline: YearData[];
-	bestCourse?: Course;
 }
 
-export function HomeStats({ metrics, timeline, bestCourse }: HomeStatsProps) {
+export function HomeStats({ metrics, timeline }: HomeStatsProps) {
 	const periodCount = timeline.reduce((total, year) => total + year.periods.length, 0);
 	const bestYear = timeline.reduce<YearData | undefined>(
 		(best, year) => (!best || year.avgGrade > best.avgGrade ? year : best),
@@ -17,9 +16,9 @@ export function HomeStats({ metrics, timeline, bestCourse }: HomeStatsProps) {
 	const stats = [
 		{ label: 'Promedio académico', value: `${metrics.gpaGeneral}%`, hint: 'Índice general acumulado' },
 		{
-			label: 'Mejor nota',
-			value: bestCourse ? `${bestCourse.grade}%` : '—',
-			hint: bestCourse?.name ?? 'Sin datos todavía',
+			label: 'Avance de carrera',
+			value: `${metrics.percentage}%`,
+			hint: `${metrics.approvedCourses} de ${metrics.pensumCourses} clases aprobadas`,
 		},
 		{ label: 'Periodos cursados', value: periodCount, hint: `A lo largo de ${timeline.length} años` },
 		{
