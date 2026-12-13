@@ -56,8 +56,10 @@ export function PensumMap({ blocks }: PensumMapProps) {
 			<div className="pensum-map-caption" aria-hidden="true">
 				{active ? (
 					<span className="pensum-map-detail">
-						<strong>{active.course.code}</strong>
-						{active.course.name}
+						<span className="pensum-map-detail-title">
+							<strong>{active.course.code}</strong>
+							{active.course.name}
+						</span>
 						<em>
 							Bloque {active.block} · {active.course.status}
 							{active.course.grade !== undefined && ` · ${active.course.grade}%`}
