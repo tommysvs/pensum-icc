@@ -1,30 +1,32 @@
-import type { PageType } from '../types/ui';
+import { CourseOutlookCard } from '../components/home/CourseOutlookCard';
+import { HomeHero } from '../components/home/HomeHero';
+import { HomeStats } from '../components/home/HomeStats';
+import { PensumMap } from '../components/home/PensumMap';
+import { YearChart } from '../components/home/YearChart';
+import { studyProgram } from '../data/studyProgram';
+import { findBestGradedCourse } from '../utils/gpa';
+import { calculateProgramMetrics, getPensumBlocks } from '../utils/metrics';
+import { buildCourseOutlook } from '../utils/outlook';
+import { buildTimeline } from '../utils/timeline';
 
-const MENU_ITEMS: { page: PageType; title: string; description: string }[] = [
-	{ page: 'program', title: 'Plan de estudio', description: 'Ve todos los cursos de tu carrera' },
-	{ page: 'timeline', title: 'Progreso académico', description: 'Revisa tu progreso año a año' },
-];
+const metrics = calculateProgramMetrics(studyProgram);
+const outlook = buildCourseOutlook(studyProgram);
+const timeline = buildTimeline(studyProgram);
+const bestCourse = findBestGradedCourse(studyProgram);
+const pensumBlocks = getPensumBlocks(studyProgram);
 
-interface HomePageProps {
-	onNavigate: (page: PageType) => void;
-}
-
-export function HomePage({ onNavigate }: HomePageProps) {
+export function HomePage() {
 	return (
 		<div className="home-wrapper">
-			<section className="home-section">
-				<h2>Bienvenido</h2>
-				<p>Selecciona una opción para comenzar</p>
-
-				<div className="menu-cards">
-					{MENU_ITEMS.map(({ page, title, description }) => (
-						<button key={page} onClick={() => onNavigate(page)} className="menu-card-button">
-							<h3>{title}</h3>
-							<p>{description}</p>
-						</button>
-					))}
+			<HomeHero metrics={metrics} />
+			<HomeStats metrics={metrics} timeline={timeline} bestCourse={bestCourse} />
+			<div className="home-grid">
+				<CourseOutlookCard outlook={outlook} />
+				<div className="home-column">
+					<PensumMap blocks={pensumBlocks} />
+					<YearChart years={timeline} />
 				</div>
-			</section>
+			</div>
 		</div>
 	);
 }

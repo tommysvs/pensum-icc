@@ -15,7 +15,7 @@ function App() {
 			case 'program':
 				return <StudyProgramPage />;
 			default:
-				return <HomePage onNavigate={setCurrentPage} />;
+				return <HomePage />;
 		}
 	};
 
