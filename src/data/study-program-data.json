@@ -568,7 +568,9 @@
                     "name": "Microcontroladores",
                     "credits": 3,
                     "requisites": [],
-                    "status": "Pendiente"
+                    "status": "Cursando",
+                    "year": 2027,
+                    "period": "I"
                 }
             ]
         },
@@ -664,7 +666,9 @@
                     "requisites": [
                         "AD104"
                     ],
-                    "status": "Pendiente"
+                    "status": "Cursando",
+                    "year": 2027,
+                    "period": "I"
                 },
                 {
                     "code": "IF356",
@@ -760,7 +764,9 @@
                     "requisites": [
                         "IF362"
                     ],
-                    "status": "Pendiente"
+                    "status": "Cursando",
+                    "year": 2027,
+                    "period": "I"
                 },
                 {
                     "code": "IF392",
@@ -793,7 +799,9 @@
                     "requisites": [
                         "IF360"
                     ],
-                    "status": "Pendiente"
+                    "status": "Cursando",
+                    "year": 2027,
+                    "period": "I"
                 },
                 {
                     "code": "IF393",
